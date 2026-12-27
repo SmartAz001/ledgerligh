@@ -10,12 +10,10 @@ services:
     healthCheckPath: /health
     envVars:
       - key: NODE_VERSION
-        value: 26.15.1
+        value: 24.24.0
       - key: SUPABASE_URL
         sync: false
-      - key: SUPABASE_ANON_KEY
-        sync: false
-      - key: SUPABASE_SERVICE_ROLE_KEY
+      - key: SUPABASE_PUBLISHABLE_KEY
         sync: false
       - key: FRONTEND_ORIGIN
         sync: false
