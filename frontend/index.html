@@ -9,7 +9,37 @@
     <title>Ledgerlight | Recovery register</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main id="startup-fallback" role="status" aria-live="polite" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:#f4f3ed;color:#7a837d;font:13px 'Segoe UI',sans-serif;text-align:center">
+        <div style="display:flex;align-items:center;gap:11px;color:#1c2a25">
+          <span style="width:36px;height:36px;display:grid;place-items:center;border:1px solid #d18b52;border-radius:50% 50% 50% 8px;color:#b96f37;font:600 10px Georgia,serif;transform:rotate(-8deg)">LL</span>
+          <span style="font:600 20px Georgia,serif;letter-spacing:-.045em">ledger<span style="color:#b87445">light</span></span>
+        </div>
+        <strong id="startup-title" style="color:#334138;font:400 22px Georgia,serif">Opening your private register</strong>
+        <p id="startup-message" style="max-width:360px;margin:0;line-height:1.6">Preparing the secure Ledgerlight sign-in.</p>
+        <button id="startup-retry" type="button" hidden style="margin-top:4px;padding:10px 16px;border:0;border-radius:2px;background:#1b3228;color:#fffdf6;font:600 13px 'Segoe UI',sans-serif">Reload Ledgerlight</button>
+      </main>
+    </div>
+    <script>
+      (() => {
+        const root = document.getElementById('root');
+        const title = document.getElementById('startup-title');
+        const message = document.getElementById('startup-message');
+        const retry = document.getElementById('startup-retry');
+        const showError = () => {
+          if (root?.dataset.mounted === 'true') return;
+          if (title) title.textContent = 'Ledgerlight could not start';
+          if (message) {
+            message.textContent = 'The sign-in screen could not be loaded. Check your connection and try again.';
+            message.setAttribute('role', 'alert');
+          }
+          if (retry) retry.hidden = false;
+        };
+        retry?.addEventListener('click', () => window.location.reload());
+        window.addEventListener('error', showError, true);
+        window.addEventListener('unhandledrejection', showError);
+      })();
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

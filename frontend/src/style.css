@@ -35,6 +35,11 @@ button:disabled { opacity: .52; cursor: not-allowed; }
 
 .boot { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; color: var(--muted); font: 13px 'Segoe UI', sans-serif; background: #f4f3ed; }
 .boot .brand-lockup { margin-bottom: 9px; }
+.startup-error { padding: 24px; text-align: center; }
+.startup-error h1 { margin: 8px 0 0; color: #26352d; font: 400 25px var(--serif); }
+.startup-error p { max-width: 360px; margin: 0; line-height: 1.6; }
+.startup-retry { margin-top: 4px; padding: 10px 16px; border-radius: 2px; background: #1b3228; color: #fffdf6; font-size: 13px; font-weight: 600; }
+.startup-retry:hover { background: #3d644e; }
 
 /* Sign-in */
 .auth-layout { min-height: 100vh; display: grid; grid-template-columns: minmax(360px, 1.02fr) minmax(430px, .98fr); background: var(--card); }
@@ -269,13 +274,17 @@ tbody tr:hover { background: #fbfaf5; }
 }
 
 @media (max-width: 760px) {
-  .auth-layout { grid-template-columns: 1fr; }
+  .auth-layout { width: auto; max-width: 100%; grid-template-columns: minmax(0, 1fr); overflow-x: clip; }
+  .auth-story, .auth-side { width: 100%; min-width: 0; max-width: 100%; }
+  .auth-story-copy, .auth-story-top, .auth-story-bottom, .auth-card, .auth-form, .auth-form label { min-width: 0; max-width: 100%; }
+  .auth-card { width: 100%; }
   .auth-story { min-height: 340px; padding: 23px 22px 18px; }
-  .auth-story-copy { padding: 39px 0 34px; }
+  .auth-story-copy { width: 100%; padding: 39px 0 34px; }
   .auth-story h1 { font-size: 47px; }
-  .auth-story-copy > p { font-size: 12px; }
-  .network-constellation { margin-top: 25px; }
-  .auth-story-bottom { font-size: 8px; }
+  .auth-story-copy > p { max-width: 100%; font-size: 12px; }
+  .network-constellation { flex-wrap: wrap; margin-top: 25px; }
+  .constellation-copy { flex-basis: 100%; margin-left: 0; }
+  .auth-story-bottom { flex-wrap: wrap; font-size: 8px; }
   .auth-side { min-height: auto; padding: 24px 20px 17px; }
   .auth-card { padding: 8px 0 16px; }
   .auth-card-heading h2 { font-size: 30px; }

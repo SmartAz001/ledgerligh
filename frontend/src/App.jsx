@@ -1,12 +1,21 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createClient } from '@supabase/supabase-js';
 
 const apiUrl = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-const supabase = supabaseUrl && supabaseKey
-  ? createClient(supabaseUrl, supabaseKey)
-  : null;
+let supabase = null;
+let supabaseInitError = '';
+if (supabaseUrl && supabaseKey) {
+  try {
+    supabase = createClient(supabaseUrl, supabaseKey);
+  } catch (error) {
+    console.error('Ledgerlight authentication could not initialize.', error);
+    supabaseInitError = 'Authentication could not initialize. Reload the page or contact support.';
+  }
+} else {
+  supabaseInitError = 'Authentication is not configured. Contact the site administrator.';
+}
 
 const networkInfo = {
   Bitcoin: { symbol: '₿', ticker: 'BTC', className: 'bitcoin' },
@@ -319,7 +328,7 @@ function App() {
     <section className="auth-side">
       <div className="auth-card">
         <div className="auth-card-heading"><div className="eyebrow">Welcome to Ledgerlight</div><h2>{authMode === 'forgot' ? 'Reset your password' : authMode === 'resetpassword' ? 'Choose a new password' : authMode === 'signin' ? 'Sign in to continue' : 'Create your workspace'}</h2><p>{authMode === 'forgot' ? 'We’ll send a secure reset link to your account email.' : authMode === 'resetpassword' ? 'Choose a new password for your Ledgerlight account.' : authMode === 'signin' ? 'Your register is waiting where you left it.' : 'Start a private register for your recovery cases.'}</p></div>
-        {!supabase && <div className="alert error">Add your Supabase URL and publishable key to <code>frontend/.env.local</code>.</div>}
+        {!supabase && <div role="alert" className="alert error">{supabaseInitError}</div>}
         <form onSubmit={submitAuth} className="auth-form">
           {authMode !== 'resetpassword' && <label>Email address<input autoComplete="email" type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" /></label>}
           {authMode !== 'forgot' && <label>Password<input autoComplete={authMode === 'signin' ? 'current-password' : 'new-password'} type="password" minLength="8" required value={password} onChange={(event) => setPassword(event.target.value)} placeholder="At least 8 characters" /></label>}
